@@ -4,7 +4,7 @@
 A manifest line is exactly "<64 lowercase hex>  <relative path>": two spaces, no
 asterisk marker, and the path is canonical relative POSIX (no ./, no backslash,
 no empty, . or .. component). Each study must list every file beneath it once,
-no symlink may appear at any depth, the studies folder may hold only the nine
+no symlink may appear at any depth, the studies folder may hold only the ten
 named studies, and every study must list its entry document (ROADMAP.md for
 roadmap, README.md elsewhere). All hashes are compared before anything runs;
 each script then runs with its own folder as working directory.
@@ -20,7 +20,8 @@ from subprocess import DEVNULL, TimeoutExpired, run
 
 COUNTS = {"weak-mixing": 10, "normalization": 4, "ontologies": 4,
           "roadmap": 0, "two-routes": 3, "collective": 4,
-          "dimensions": 4, "persistence": 5, "propagation": 4}
+          "dimensions": 4, "persistence": 5, "propagation": 4,
+          "frontier": 3}
 DOCS = {"roadmap": "ROADMAP.md"}
 STUDIES = Path(__file__).resolve().parent.parent / "studies"
 ENV, TIMEOUT = {"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"}, 300
@@ -170,7 +171,7 @@ def main():
     if errors:
         print(f"hashes: {len(errors)} problem(s); no scripts run")
         return 1
-    print("hashes: all nine manifests exact")
+    print("hashes: all ten manifests exact")
     failures = replay(plan)
     after = []
     audit(before, after)

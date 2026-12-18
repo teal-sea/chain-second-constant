@@ -1,11 +1,12 @@
-"""End-to-end tests for verify.py against a synthetic nine-study checkout."""
+"""End-to-end tests for verify.py against a synthetic ten-study checkout."""
 import hashlib, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 COUNTS = {"weak-mixing": 10, "normalization": 4, "ontologies": 4,
           "roadmap": 0, "two-routes": 3, "collective": 4,
-          "dimensions": 4, "persistence": 5, "propagation": 4}
+          "dimensions": 4, "persistence": 5, "propagation": 4,
+          "frontier": 3}
 TOTAL = sum(COUNTS.values())
 DOCS = {"roadmap": "ROADMAP.md"}
 
@@ -47,7 +48,7 @@ class VerifyTests(unittest.TestCase):
     def test_clean(self):
         code, out = self.verify()
         self.assertEqual(code, 0, out)
-        self.assertIn("hashes: all nine manifests exact", out)
+        self.assertIn("hashes: all ten manifests exact", out)
         self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
 
     def test_tampered_hash(self):
