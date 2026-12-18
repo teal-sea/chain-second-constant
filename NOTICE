@@ -1,0 +1,10 @@
+chain-second-constant
+Copyright 2026 the chain-second-constant contributors, where applicable.
+
+Independent audit of Chain Theory by A. D. Wissner-Gross (2026).
+The source texts are licensed CC BY 4.0. This notebook restates selected
+arguments in revised notation and adds independent tests and extensions.
+See CREDITS.md for the two works, source revision and attribution details.
+
+Original software: Apache-2.0. Original documentation: CC-BY-4.0.
+These notices do not relicense third-party work or imply endorsement.

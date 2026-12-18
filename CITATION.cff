@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Cite this independent audit at the revision used. For Chain Theory itself, cite Wissner-Gross's paper and compendium listed below."
+title: "Can Chain Theory predict the W/Z mass ratio? An independent research notebook"
+type: software
+authors:
+  - name: "chain-second-constant contributors"
+    website: "https://github.com/teal-sea/chain-second-constant"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+repository-code: "https://github.com/teal-sea/chain-second-constant"
+keywords:
+  - "weak mixing angle"
+  - "Chain Theory"
+  - "reproducibility"
+references:
+  - type: article
+    title: "A Parameter-Free Candidate for the Fine-Structure Constant from Entangled Qudits"
+    authors:
+      - family-names: "Wissner-Gross"
+        given-names: "A. D."
+        orcid: "https://orcid.org/0000-0002-4818-7674"
+    year: 2026
+    version: "1.0.0"
+    url: "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/papers/alpha/alpha.pdf"
+  - type: report
+    title: "Chain Theory: Toward Fundamental Physics from Distilling Networks of Entangled Qudits"
+    authors:
+      - family-names: "Wissner-Gross"
+        given-names: "A. D."
+        orcid: "https://orcid.org/0000-0002-4818-7674"
+    year: 2026
+    version: "0.1.0"
+    url: "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/pdf/compendium.pdf"
