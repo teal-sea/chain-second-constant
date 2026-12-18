@@ -149,6 +149,30 @@ s >= 1 does not see m_0. Two-step blocking squares the multipliers and makes all
 of them nonnegative, so the blocked map passes the test. That erases the branch
 sign; it is not evidence for a mass.
 
+## Two sharper obstructions
+
+Two follow-up checks inside the same split model sharpen the negative verdict:
+
+- **Finer fractional steps break complete positivity ([neutral roots](roots.md)).**
+  On the 4 by 4 neutral corner, the canonical spectral root
+  S^(1/n) = b P + (a - b) H + (1 - a) D (with a = (4/9)^(1/n), b = (1/36)^(1/n))
+  remains positive and trace-preserving on neutral density matrices for every
+  n > 0, with sharp floor (m/4)(1 - a) I attained at the Bell singlet. Adding
+  an inert two-level spectator qubit tests complete positivity instead: the
+  joint witness is W = (1 - a - 2b)/8, which is +1/16 at n = 1, 0 at n = 2, and
+  strictly negative for every n >= 3. Exact Choi matrices confirm complete
+  positivity only at n = 1 and n = 2, so the two-step transfer cannot be
+  embedded in a continuous-time completely positive semigroup.
+- **Rotation-closed nonnegative subalgebras kill every charged mode ([graded algebra](algebra.md)).**
+  Any unital *-subalgebra closed under products, rotations, charge grading and
+  T, on which T has nonnegative spectrum, can contain no charged element with a
+  nonzero multiplier for either sign of C != 0. Cubic products couple the
+  spin-3/2 quartet Q and spin-1/2 doublet D (<Q1 Q1* Q1, D1> = -1 and
+  <D1 D1* D1, Q1> = -4), so spectral projection exposes whichever eigenvalue is
+  negative (-t for C > 0, -2t for C < 0). Every surviving charged element lies
+  in ker T, and the level-coupled block A0 = End(C³) ⊗ I₂ realizes the bound
+  with restricted spectrum 1 twice and 0 seven times.
+
 ## Reproduction
 
 Python 3.13, standard library only, exact fractions throughout. From this
@@ -158,19 +182,26 @@ directory:
 sha256sum -c SHA256SUMS
 python3 -I -B neutral.py
 python3 -I -B positivity.py
+python3 -I -B roots.py
+python3 -I -B algebra.py
 ```
 
 `neutral.py` checks the full 20-direction neutral eigenbasis and its rank, the
 unconditional -1/6, the blocked spectrum, and the slowest-mode bound
 2t < (2/3)^2. `positivity.py` checks the two-node identity, the pair-sum form,
 the closed form D_s = 72(-2)^s t^(2s+2) at shifts 0 through 11, the magnitude
-control, the blocked moments and the C = 0 charged block. The log statements are
+control, the blocked moments and the C = 0 charged block. `roots.py` checks the
+canonical neutral root decomposition, the sharp 4 by 4 state-positivity floor,
+the two-level spectator witness and the exact Choi matrices at n = 1 and n = 2.
+`algebra.py` checks the su(2) multiplets Q1, D1 and D2, the cubic overlaps and
+doublet cubic form, and the restricted transfer on A0. The log statements are
 analytic arguments supported by exact rational inequalities, not formal proofs.
 The pi bounds are 333/106 < pi < 355/113.
 
 ## Files, credit and licenses
 
-`README.md` (this note), `neutral.py`, `positivity.py`, `SHA256SUMS`.
+`README.md` (this note), `neutral.py`, `positivity.py`, `roots.md`, `roots.py`,
+`algebra.md`, `algebra.py`, `SHA256SUMS`.
 Chain Theory is the work of A. D. Wissner-Gross; this audit is independent and
 unaffiliated. See [the repository credits](../../CREDITS.md) for source versions,
 scope and attribution. Original software is Apache-2.0; original prose is

@@ -5,7 +5,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COUNTS = {"weak-mixing": 10, "normalization": 4, "ontologies": 4,
           "roadmap": 0, "two-routes": 3, "collective": 4,
-          "dimensions": 4, "persistence": 5, "propagation": 2}
+          "dimensions": 4, "persistence": 5, "propagation": 4}
+TOTAL = sum(COUNTS.values())
 DOCS = {"roadmap": "ROADMAP.md"}
 
 def write_sums(folder):
@@ -47,7 +48,7 @@ class VerifyTests(unittest.TestCase):
         code, out = self.verify()
         self.assertEqual(code, 0, out)
         self.assertIn("hashes: all nine manifests exact", out)
-        self.assertIn("scripts: 36/36 passed", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
 
     def test_tampered_hash(self):
         (self.root / "studies/collective/s0.py").write_text("raise SystemExit(1)\n")
@@ -90,7 +91,7 @@ class VerifyTests(unittest.TestCase):
         write_sums(folder)
         code, out = self.verify()
         self.assertEqual(code, 1)
-        self.assertIn("scripts: 35/36 passed", out)
+        self.assertIn(f"scripts: {TOTAL - 1}/{TOTAL} passed", out)
         self.assertIn("FAIL dimensions/s0.py: exit 7", out)
 
     def test_count_enforced(self):
@@ -163,7 +164,7 @@ class VerifyTests(unittest.TestCase):
         write_sums(folder)
         code, out = self.verify()
         self.assertEqual(code, 0, out)
-        self.assertIn("scripts: 36/36 passed", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
 
     def test_replay_mutation_detected(self):
         folder = self.root / "studies/weak-mixing"
@@ -173,7 +174,87 @@ class VerifyTests(unittest.TestCase):
         code, out = self.verify()
         self.assertEqual(code, 1)
         self.assertIn("FAIL weak-mixing: mutated notes.txt", out)
-        self.assertIn("scripts: 36/36 passed", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
+
+    def test_post_run_unlisted_file_detected(self):
+        folder = self.root / "studies/weak-mixing"
+        (folder / "s0.py").write_text(
+            "import pathlib\npathlib.Path('polluted.txt').write_text('x')\n")
+        write_sums(folder)
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("unlisted polluted.txt", out)
+        self.assertIn("added polluted.txt", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
+
+    def test_post_run_blanked_manifest_detected(self):
+        folder = self.root / "studies/persistence"
+        (folder / "s0.py").write_text(
+            "import pathlib\npathlib.Path('SHA256SUMS').write_text('')\n")
+        write_sums(folder)
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("mutated SHA256SUMS", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
+
+    def test_post_run_rehashed_manifest_detected(self):
+        folder = self.root / "studies/collective"
+        (folder / "s0.py").write_text(
+            "import hashlib, pathlib\n"
+            "target = pathlib.Path('README.md')\n"
+            "target.write_text('changed')\n"
+            "rows = []\n"
+            "for p in sorted(pathlib.Path('.').rglob('*')):\n"
+            "    if p.is_file() and p.name != 'SHA256SUMS':\n"
+            "        digest = hashlib.sha256(p.read_bytes()).hexdigest()\n"
+            "        rows.append(digest + '  ' + p.as_posix() + chr(10))\n"
+            "pathlib.Path('SHA256SUMS').write_text(''.join(rows))\n")
+        write_sums(folder)
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("mutated README.md", out)
+        self.assertIn("mutated SHA256SUMS", out)
+
+    def test_post_run_removed_file_detected(self):
+        folder = self.root / "studies/weak-mixing"
+        (folder / "s0.py").write_text(
+            "import pathlib\npathlib.Path('notes.txt').unlink()\n")
+        write_sums(folder)
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("removed notes.txt", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
+
+    def test_post_run_unexpected_study_detected(self):
+        folder = self.root / "studies/dimensions"
+        (folder / "s0.py").write_text(
+            "import pathlib\nlate = pathlib.Path('../late')\nlate.mkdir()\n"
+            "(late / 'x.txt').write_text('x')\n")
+        write_sums(folder)
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("unexpected study late", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
+
+    def test_post_run_symlink_not_followed(self):
+        folder = self.root / "studies/ontologies"
+        (folder / "s0.py").write_text(
+            "import pathlib\npathlib.Path('notes.txt').symlink_to('/etc/passwd')\n")
+        write_sums(folder)
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("symlink notes.txt", out)
+        self.assertIn(f"scripts: {TOTAL}/{TOTAL} passed", out)
+
+    def test_post_run_nested_manifest_detected(self):
+        folder = self.root / "studies/weak-mixing"
+        (folder / "s0.py").write_text(
+            "import pathlib\npathlib.Path('first-stage/SHA256SUMS').write_text('')\n")
+        write_sums(folder)
+        code, out = self.verify()
+        self.assertEqual(code, 1, out)
+        self.assertIn("unlisted first-stage/SHA256SUMS", out)
+        self.assertIn("added first-stage/SHA256SUMS", out)
 
 if __name__ == "__main__":
     unittest.main()
