@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/parts/07-cell-3-2-photon.tex"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/parts/09-cell-3-3-strong.tex"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/parts/06-cell-2-2-metric-and-horizon.tex"
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/instruments.tex"
+    },
+    {
+      "id": 5,
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-standard-model.pdf"
+    },
+    {
+      "id": 6,
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-phys-constants.pdf"
+    },
+    {
+      "id": 7,
+      "url": "https://physics.nist.gov/cuu/pdf/all.pdf"
+    },
+    {
+      "id": 8,
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?plkmc2gev"
+    },
+    {
+      "id": 9,
+      "url": "https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev"
+    },
+    {
+      "id": 10,
+      "url": "https://doi.org/10.1103/PhysRevLett.33.451"
+    },
+    {
+      "id": 11,
+      "url": "https://doi.org/10.1016/0370-2693(91)91641-8"
+    },
+    {
+      "id": 12,
+      "url": "https://doi.org/10.1016/0550-3213(83)90610-7"
+    }
+  ]
+}

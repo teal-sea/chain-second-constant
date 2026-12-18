@@ -13,6 +13,8 @@ Source: [physical-superintelligence/chain-theory at `a28db8998bce5bd5ef11195c05f
 
 P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, [CODATA recommended values of the fundamental physical constants: 2022](https://doi.org/10.1103/revmodphys.97.025002), *Reviews of Modern Physics* **97**, 025002 (2025). The [NIST table](https://physics.nist.gov/cuu/pdf/all.pdf#page=2) gives the on-shell quantity defined from the W and Z masses. It is a reference for the retrospective comparison, not a result of this notebook.
 
+S. Navas et al. (Particle Data Group), *Review of Particle Physics*, *Physical Review D* **110**, 030001 (2024): the [electroweak review](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-standard-model.pdf) by J. Erler and A. Freitas and the [physical constants table](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-phys-constants.pdf). The [stopping-scale study](studies/scale/README.md) takes the MSbar couplings at the Z mass from them as measured inputs and comparison values.
+
 ## Related research
 
 The [matter and reference-frame study](studies/ontologies/README.md) and [roadmap](studies/roadmap/ROADMAP.md) use the following literature. These are references, not collaborators or endorsements.
@@ -25,6 +27,12 @@ The [matter and reference-frame study](studies/ontologies/README.md) and [roadma
 - Jens Eisert, [Entanglement and tensor network states](https://arxiv.org/abs/1308.3318v2).
 - Michal Malinský, Carolina Arbeláez Rodríguez and Helena Kolešová, [Witten’s loop in the flipped SU(5) unification](https://arxiv.org/abs/1310.0914).
 - Jérémie Quevillon and Christopher Smith, [Variations on the SU(5) axion](https://arxiv.org/abs/2010.13683).
+
+The [stopping-scale study](studies/scale/README.md) applies these standard results:
+
+- H. Georgi, H. R. Quinn and S. Weinberg, [Hierarchy of Interactions in Unified Gauge Theories](https://doi.org/10.1103/PhysRevLett.33.451), *Physical Review Letters* **33**, 451 (1974).
+- U. Amaldi, W. de Boer and H. Fürstenau, [Comparison of grand unified theories with electroweak and strong coupling constants measured at LEP](https://doi.org/10.1016/0370-2693(91)91641-8), *Physics Letters B* **260**, 447 (1991).
+- M. E. Machacek and M. T. Vaughn, [Two-loop renormalization group equations in a general quantum field theory (I). Wave function renormalization](https://doi.org/10.1016/0550-3213(83)90610-7), *Nuclear Physics B* **222**, 83 (1983).
 
 Source numbers are local to each study. Where provided, `sources.json` is a public index of identifiers and URLs, not a collection of quotations. Study checksums cover the public edition, with source references, internal review labels and research questions edited for publication.
 
