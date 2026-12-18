@@ -1,0 +1,11 @@
+# Relative normalization: criterion before testing
+
+Question: Does the pinned geometry fix the weak and electromagnetic strengths in a common physical convention, rather than only defining separate internal lengths? Audit `physical-superintelligence/chain-theory` at `a28db8998bce5bd5ef11195c05f13c86cd9dac5c` using the previous frozen-source test. No fitting, changes of target, empirical running scale, or free selection between representations. No upstream code execution or edits.
+
+1. Check if combining the actual transport maps and a common inner product fixes a unique relative kinetic coefficient. Distinguish source axioms from any additional compatibility assumptions. If extra assumptions do force a ratio, compute it using both the correct charge convention and the correct map from a kinetic coefficient to a coupling.
+2. Check for an independent neutral or charged mass normalization. Grant a common charge and a fixed photon residue; check whether fixed vacuum and low-momentum charged-current contact data distinguish two candidate physical completions of the same selected geometric data. Explicitly identify which constraints are held fixed and which remain untested. Do not present extensions as models satisfying all the author's conjectures.
+3. Evaluate the strongest remaining independent normalization rule found in the cited sources. Require physical matching before comparing to on-shell data. A number assigned by a proposed matching is not a measurement-free derivation if there is another such matching or if the physical observable is not fixed.
+
+A successful derivation must exclude the alternate normalization on source grounds, without using the observed angle or a known mass ratio. A counterexample establishes non-identifiability only under its named hypotheses. The test stops at a decisive result for those hypotheses and a checked diagnosis of what, if anything, the frozen text adds. Separate ordinary proofs, exact finite checks and physical assumptions.
+
+Scope: no network research enters. Checks are exact small matrices, seconds each.

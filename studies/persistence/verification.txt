@@ -1,0 +1,147 @@
+Offline verification of the persistence comparison
+Frozen source: a28db8998bce5bd5ef11195c05f13c86cd9dac5c
+Python 3.13.5, standard library. Run each file with -I -B and assertions enabled.
+Each file runs in seconds and uses little memory.
+Numerical entries are exact fractions and symbolic factors. Percentages are display labels with rational bounds.
+All five scripts below are reviewed integrations.
+
+Scope of evidence
+* sectors: exact projector construction and joint label probabilities. Pauli averaging is exact for the relative-qubit mean. The shared-law identity follows analytically by commutation, with finite rotation controls.
+* transfer: K polynomial, radial integral, K multiplicities and direct six-state conjugation on eight charge directions at a rational radius. Continuous angular reduction is analytic.
+* closure: exact rational ranks of actual bracket witnesses, graded and checked against the K eigenspaces. The dimension ceilings use invariant subspaces in the text.
+* selector: Haar moments, lift pairing, interval endpoints, actual piecewise rule values and integrals, rational two-copy gap bound. Full-channel equality and sharpness follow analytically in README.
+* detector: corrected parity index and characteristic polynomial, spectrum and nullities, fixed-radius cross-checks, sign observable, actual physical one-slot deletions, and rounded rates. The uncorrected working copy stopped on an assertion; it is not included.
+
+sectors_test.py exit 0
+PASS Lie algebra [J_a,J_b]=i eps J_c
+PASS Lie algebra [K_a,K_b]=i eps K_c
+PASS spin1 P0 Hermitian
+PASS spin1 P0 idempotent
+PASS spin1 P0 rank 4
+PASS spin1 P0 trace rank | tr=4
+PASS spin1 P1 Hermitian
+PASS spin1 P1 idempotent
+PASS spin1 P1 rank 2
+PASS spin1 P1 trace rank | tr=2
+PASS spin1 isotypic projectors sum to I6
+PASS split P0 Hermitian
+PASS split P0 idempotent
+PASS split P0 rank 3
+PASS split P0 trace rank | tr=3
+PASS split P1 Hermitian
+PASS split P1 idempotent
+PASS split P1 rank 1
+PASS split P1 trace rank | tr=1
+PASS split P2 Hermitian
+PASS split P2 idempotent
+PASS split P2 rank 2
+PASS split P2 trace rank | tr=2
+PASS split isotypic projectors sum to I6
+PASS spin1 P0 commutes with generator 0
+PASS spin1 P0 commutes with generator 1
+PASS spin1 P0 commutes with generator 2
+PASS spin1 P1 commutes with generator 0
+PASS spin1 P1 commutes with generator 1
+PASS spin1 P1 commutes with generator 2
+PASS split P0 commutes with generator 0
+PASS split P0 commutes with generator 1
+PASS split P0 commutes with generator 2
+PASS split P1 commutes with generator 0
+PASS split P1 commutes with generator 1
+PASS split P1 commutes with generator 2
+PASS split P2 commutes with generator 0
+PASS split P2 commutes with generator 1
+PASS split P2 commutes with generator 2
+PASS split j=1/2 block is |z><z| tensor I2
+PASS split j=1 + j=0 is the plane block
+PASS plane label commutes with split generator 0
+PASS plane label commutes with split generator 1
+PASS plane label commutes with split generator 2
+PASS plane label does not commute with spin1 J_x
+PASS U1 in SU(2)
+PASS U2 in SU(2)
+PASS Uz in SU(2)
+PASS U1 D1 orthogonal det 1
+PASS U1 Dsplit equals blockdiag(U,1)
+PASS U1 spin1 covariance of generator 0
+PASS U1 spin1 covariance of generator 1
+PASS U1 spin1 covariance of generator 2
+PASS U1 split covariance of generator 0
+PASS U1 split covariance of generator 1
+PASS U1 split covariance of generator 2
+PASS U2 D1 orthogonal det 1
+PASS U2 Dsplit equals blockdiag(U,1)
+PASS U2 spin1 covariance of generator 0
+PASS U2 spin1 covariance of generator 1
+PASS U2 spin1 covariance of generator 2
+PASS U2 split covariance of generator 0
+PASS U2 split covariance of generator 1
+PASS U2 split covariance of generator 2
+PASS Uz D1 orthogonal det 1
+PASS Uz Dsplit equals blockdiag(U,1)
+PASS Uz spin1 covariance of generator 0
+PASS Uz spin1 covariance of generator 1
+PASS Uz spin1 covariance of generator 2
+PASS Uz split covariance of generator 0
+PASS Uz split covariance of generator 1
+PASS Uz split covariance of generator 2
+PASS D1 is a homomorphism on U1, Uz
+spin 2/3,0 0,1/3 agree 1 signed 1
+spin 4/9,2/9 2/9,1/9 agree 5/9 signed 1/9
+spin 10/27,8/27 8/27,1/27 agree 11/27 signed -5/27
+shared v independent decision 13/18
+conjugate control 2/3 10/27
+split 1/2,0,0 0,1/6,0 0,0,1/3 agree 1 signed 1
+split 3/8,1/8,0 1/8,1/24,0 0,0,1/3 agree 3/4 signed 1/2
+split 1/3,1/6,0 1/6,0,0 0,0,1/3 agree 2/3 signed 1/3
+shared v independent decision 5/8
+conjugate control 1/2 433/1250
+
+transfer_test.py exit 0
+full conjugation at fixed radius, 8 matrix directions, branch law 1 factor -32/125
+full conjugation at fixed radius, 8 matrix directions, branch law -1 factor 32/125
+full conjugation at fixed radius, 8 matrix directions, branch law 0 factor 0
+multiples of 1/pi -8/15 16/15 ratio 2 plain return split, spin one 1/12 1/18
+
+closure_test.py exit 0
+dims Q=24 D=35 QG=25 QGZ=25
+small dims Qlike=3 Dlike=8
+OK
+graded neutral / + / - (12, 6, 6)
+graded neutral / + / - (13, 6, 6)
+graded neutral / + / - (13, 6, 6)
+graded neutral / + / - (19, 8, 8)
+Z adds exactly one to quartet alone; Z on doublet escapes even the 8-direction truncation without adjoints
+K eigenspaces match input generators; 14 selected directions generate 35
+
+selector_test.py exit 0
+[haar] rho=(2/pi)sqrt(1-c^2), E c^2=1/4, E c^4=1/8 (exact); I-term avg=0
+[fairness] odd b(-c)=-b(c) <=> P(eps=+1|R)=1/2 for a.e. R (exact)
+[interval] C in [-1,1] => J=E[b c(1-c^2)] in [-4/(5pi), 4/(5pi)]
+[interval] K-coefficient -(2/3)J in [-8/(15pi), 8/(15pi)]
+[rules] distinct odd deterministic rules share C=1/2:
+        J = (4/(5pi))*(1/2) = 2/(5pi) != 0 -> IDENTICAL averaged channels
+        (averaged channel depends only on C; one copy cannot tell them apart)
+[two-copy] w(u)=1-u^{2/5} strictly decreasing; int_0^{1/4}w > int_{3/4}^1 w
+           => C2(rule1) < C2(rule2) strictly: SAME-draw two copies
+              distinguish rules that a single copy cannot.
+[compose] steps compose by powers (Tbar_n=Tbar_1^n); c^2 is a return, not +C
+same one-copy C=1/2, but shared-draw weighted coefficient gap > 3/40
+
+detector_test.py exit 0
+rank 8; nullity 2 / 12 / 28 on dimensions 10 / 20 / 36
+trace norm = 8 sqrt(2)/(45 pi) * (6 + 2 sqrt(3))
+positive detector probabilities = 1/2 + C * 4 sqrt(2)(3+sqrt(3))/(45 pi)
+C = +1 positive, -1 negative, 0 coin; equal-prior success is the positive value
+four physical deletions: all zero differences; plane dephasing: zero
+rounded positive clicks per 100: 68.9, 31.1, 50.0 (model only)
+
+Planted faults: each isolated change was made only in memory and rejected by the indicated assertion. The files shipped below are unchanged.
+sectors_test.py: drop left conjugation. Replace 'L=mT(R)' with 'L=R'. Exit 1: assert ok==F(dims[0],6) and bad<ok,(ok,bad)
+transfer_test.py: reverse radial sign. Replace 'Jpos = -A + B' with 'Jpos = A - B'. Exit 1: assert coeff == Fraction(-8, 15), f"coeff={coeff}"
+closure_test.py: omit exchange terms. Replace '(1,2):2,(2,1):2' with '(1,2):0,(2,1):0'. Exit 1: assert all(br(Z, X) == X for X in Q)
+selector_test.py: erase second notch. Replace 'return -1 if u > 1 - m else 1' with 'return 1'. Exit 1: assert values==[[-1,1,1],[1,1,-1]], 'notch shape'
+detector_test.py: restore axis error. Replace '(i == k + 1)) % 2' with '(i == k)) % 2'. Exit 1: assert sorted(live) == [(1, 4, 0), (2, 4, 1), (3, 4, 2), (4, 1, 0), (4, 2, 1), (4, 3, 2)]
+detector_test.py: replace trace selector by fixed direction. Replace 'lambda h: law*h' with 'lambda h: law'. Exit 1: assert dlt==[[2*law*t*r*r*z/3 for z in row] for row in A], 'trace law mismatch'
+detector_test.py: drop shared center in sign. Replace 'H=[[v if i==0 or j==0 else 0' with 'H=[[0 if i==0 or j==0 else 0'. Exit 1: assert mm(mm(P,P),P)==P
+detector_test.py: remove relative i in physical basis. Replace '{(0,0):1,(1,1):3}' with '{(0,0):0,(1,1):2}'. Exit 1: assert [len(reduce_slot(i)) for i in range(4)]==[0,0,0,0], 'one physical deletion detected a difference'

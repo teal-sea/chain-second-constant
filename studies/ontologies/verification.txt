@@ -1,0 +1,70 @@
+Python 3.13.5 isolated; each trial runs in a fresh process, with assertions enabled.
+Input: README.md and four checkers. All SHA-256 values refer to the unmodified delivery files.
+README.md d4eacb26c1ba934e7c3452658e14ff54df718ebe6a9b3bf1176d4536801808d5
+completion_test.py 7db38e871d3b56a0738954d6d0811a0185484871f07beb8cd42dff5c144801e6
+probe_test.py 1b5ea856dafd09046b0b808bc4bf38ecf001bf6fbcd947f77f1a28c7ba0b422e
+reference_test.py 970c91760ff1b945e682091c11777430aad05edde3075cce018248cba1f91ed2
+sectors_test.py 0ed7972d51ac8cef67e5c97f7ca347b8f0f97270d0bdd8a8ca0d36053a8dad84
+
+sectors_test.py exit 0
+sectors_test: PASS (43 checks)
+  Q=(3,2)_{1/6}          L^1 (L*)^0   mult 1
+  u^c=(3bar,1)_{-2/3}    L^0 (L*)^4   mult 6
+  d^c=(3bar,1)_{1/3}     L^2 (L*)^0   mult 1
+  L=(1,2)_{-1/2}         L^0 (L*)^3   mult 2
+  e^c=(1,1)_{1}          L^6 (L*)^0   mult 25
+  minimal lengths [1, 2, 3, 4, 6], sum 16
+  net chirality over every truncation K<=6: 0
+  anomaly sums: Sum Y = 0, Sum Y^3 = 0
+
+completion_test.py exit 0
+Colored skeletons [((0, 1, 1), (0, 1, 1)), ((0, 1, 2),)]
+Chiral minimum: 15; vectorlike control: 12
+n=6Y: [1, -4, 2, -3, 6] trace share: 3/8
+
+probe_test.py exit 0
+chi: +3 z^-4 +2 z^-3 +6 z^1 +3 z^2 +1 z^6
+A  : -1 z^-6 +3 z^-4 +2 z^-3 -3 z^-2 -6 z^-1 +6 z^1 +3 z^2 -2 z^3 -3 z^4 +1 z^6
+PASS A == (1-z^-2)^3 (1-z^3)^2 exactly  | degrees -6..6, 10 terms
+PASS equal at central z=i  | A(i)=16i
+PASS normalized Im chi(i) = 8/15
+PASS zero at z=1 to order exactly 5  | m5=8640
+PASS reversal control A(1/z) = -A(z)
+PASS mirror control m->-m sends A to -A
+PASS averaging: even part is reversal-even, E(1)=15
+PASS no constant term, A(1)=0
+PASS triality == 6Y mod 3  | 6Y mod 3 = [1, 2, 2, 0, 0]
+PASS all five descend through the diagonal Z6
+PASS wrong charge fails descent
+PASS first odd moment of chi
+PASS mirror pair has no odd part
+PASS omit any multiplet
+PASS phase-reference probabilities
+PASS aligned p=1/6, Bell
+PASS shifted p=1/12, product
+PASS full projector and spectator
+PASS ordered orbit pairs
+PASS mean p=1/9, half of successes Bell
+PASS all labels forgotten: I/4
+PASS simultaneous qutrit permutation
+
+0 failed of 22 checks
+
+reference_test.py exit 0
+all count 12288 return probabilities (same, opposite, dephased): 8/441 2/147 2/147
+det=1 count 3072 return probabilities (same, opposite, dephased): 8/441 2/147 2/147
+
+Fault injections (one change per isolated run, never written to the source)
+sectors_test.py '[1, 6, 1, 2, 25]' to '[1, 6, 1, 2, 24]' REJECTED: assertion at line 204
+sectors_test.py 'len(word(6, 0)) == 28' to 'len(word(6, 0)) == 27' REJECTED: assertion at line 185
+completion_test.py 'A31=s["T3"] * d2 * n' to 'A31=(-1 if p<q else 1)*s["T3"] * d2 * n' REJECTED: assertion at line 157
+completion_test.py 'W=d3 * int(2 * T2(d2))' to 'W=d3 if d2 % 2 == 0 else 0' REJECTED: assertion at line 199
+completion_test.py 'if acc == target:' to 'if acc == target and len(chosen)>1:' REJECTED: assertion at line 194
+completion_test.py 'charged**3)/3' to 'charged**2)/3' REJECTED: assertion at line 216
+probe_test.py '3*j + m' to '0*j + m' REJECTED: FAIL all five descend through the diagonal Z6
+probe_test.py 'for w,v in product(IP.values(),repeat=2)' to 'for w,v in product([IP[0]]*4,repeat=2)' REJECTED: FAIL all labels forgotten: I/4
+probe_test.py '1, 3: -1' to '1, 3: 1' REJECTED: FAIL A == (1-z^-2)^3 (1-z^3)^2 exactly  | degrees -6..6, 10 terms
+reference_test.py '(w-s)**2' to '(w+s)**2' REJECTED: assertion at line 86
+reference_test.py 'if tagged:' to 'if not tagged:' REJECTED: assertion at line 85
+reference_test.py '+ 2*sign_bit(perm)' to '+ 0*sign_bit(perm)' REJECTED: assertion at line 81
+Passed all four unmodified files; rejected 12 faults.

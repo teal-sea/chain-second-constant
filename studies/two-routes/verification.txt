@@ -1,0 +1,25 @@
+Diamond: aligned 1/144, shifted 1/576, crossed 0. Active 0, passive 1/144.
+zero common, difference: 65/128 65/128
+same common, difference: 63/128 65/128
+opposite common, difference: 65/128 63/128
+E relative, determinant: 1/4 1/4 swap click: 329/576 normal cycle: 2049/4096
+  steps: 1 survival: 1/512 determinant: 1/4
+  steps: 2 survival: 1/262144 determinant: 1/16
+  steps: 3 survival: 1/134217728 determinant: 1/64
+O relative, determinant: 1/4 0 swap click: 73/128 normal cycle: 1/2
+  steps: 1 survival: 1/512 determinant: 0
+  steps: 2 survival: 1/262144 determinant: 0
+  steps: 3 survival: 1/134217728 determinant: 0
+iid relative, determinant: 1/8 1/8 swap click: 73/128 normal cycle: 4097/8192
+  steps: 1 survival: 1/512 determinant: 1/8
+  steps: 2 survival: 1/262144 determinant: 1/64
+  steps: 3 survival: 1/134217728 determinant: 1/512
+PASS
+
+Single edits to acceptance.py rejected at named assertions:
+a*b*bra -> a*b.conjugate()*bra: AssertionError: active versus passive
+T=(0,2) -> T=(0,1): AssertionError: shift
+inner(c,d)*inner(d,e)*inner(e,c) -> inner(d,c)*inner(e,d)*inner(c,e): AssertionError: cycle order
+click(a*b.conjugate()) -> click(a*b): AssertionError: two effects
+1-F(prod(a) -> 1+F(prod(a): AssertionError: transfer
+overlap(*s[3:5]) -> overlap(*s[:2]): AssertionError: plane swaps

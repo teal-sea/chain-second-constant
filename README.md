@@ -6,16 +6,25 @@ The quantity to explain is $x = 1 - (M_W/M_Z)^2$. The [on-shell reference](https
 
 This is a retrospective audit. We knew the reference value. Agreement alone cannot tell us which rule to use, or why a count should determine a mass. **No second independent constant has been derived here.**
 
-## Check the starting result
+## What happens when the same rule repeats?
 
-Read the [audit](studies/weak-mixing/first-stage/README.md), [fixed test](studies/weak-mixing/first-stage/test-rule.md) and [other candidate ratios](studies/weak-mixing/first-stage/Second-constant-check.md). From a checkout, run these commands with Python 3.13, standard library only:
+The W is lighter than the Z. In our extension, one tick leaves **2/3** of the slowest fading neutral signal. Even the strongest allowed charged signal retains less in one tick than that neutral signal retains in two. Its exponential decay rate is more than twice as high, unless the signal vanishes in a single tick.
+
+If we read those decay rates as masses, the ordering comes out backwards. This rules out that identification in this model. The labels are internal to the model, not established electric charges, and a fading signal is not itself a mass measurement.
+
+Read the [propagation test](studies/propagation/README.md) for the calculation, or the [research journal](JOURNAL.md) for the sequence of failed hypotheses, counterexamples and open questions. These extensions are ours, not claims by Wissner-Gross.
+
+## Reproduce the checks
+
+From the repository root, using Python 3.13 on Linux with the standard library only:
 
 ```sh
-python3 -I -B studies/weak-mixing/first-stage/whole_test.py
-python3 -I -B studies/weak-mixing/first-stage/second_check.py
+python3 -I -B runner/verify.py
 ```
 
-The count is 17, or 14 if both factors must be nonidentity. A relative rotation raises the counts to 25 and 22. Moving the measuring axes together with the state restores 17 and 14. Even when the original orientation is fixed, the count does not explain the relative strength of the two channels. That is the next test.
+The runner checks all nine study manifests, runs 36 Python scripts and rechecks the listed files. Expect `scripts: 36/36 passed` and exit status zero. The [roadmap](studies/roadmap/ROADMAP.md) is a written argument. The scripts check calculations, not the physical assumptions behind them. They run locally without downloading the source project. The checksums detect changes relative to the manifests, not the authenticity of the checkout.
+
+For the original calculation, start with the [17/36 count](studies/weak-mixing/first-stage/README.md), the [fixed test](studies/weak-mixing/first-stage/test-rule.md) and the [comparison of other candidates](studies/weak-mixing/first-stage/Second-constant-check.md).
 
 ## Credit and reuse
 

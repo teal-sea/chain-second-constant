@@ -13,6 +13,21 @@ Source: [physical-superintelligence/chain-theory at `a28db8998bce5bd5ef11195c05f
 
 P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, [CODATA recommended values of the fundamental physical constants: 2022](https://doi.org/10.1103/revmodphys.97.025002), *Reviews of Modern Physics* **97**, 025002 (2025). The [NIST table](https://physics.nist.gov/cuu/pdf/all.pdf#page=2) gives the on-shell quantity defined from the W and Z masses. It is a reference for the retrospective comparison, not a result of this notebook.
 
+## Related research
+
+The [matter and reference-frame study](studies/ontologies/README.md) and [roadmap](studies/roadmap/ROADMAP.md) use the following literature. These are references, not collaborators or endorsements.
+
+- Paul H. Frampton and Rabindra N. Mohapatra, [Partial Derivation of Transformation Properties of Quarks and Leptons](https://arxiv.org/abs/hep-ph/9312230).
+- C. Q. Geng, [Anomaly, Charge Quantization and Family](https://arxiv.org/abs/hep-ph/0101329).
+- John C. Baez and John Huerta, [The Algebra of Grand Unified Theories](https://arxiv.org/abs/0904.1556v2).
+- James P. Edwards, [Unified theory in the worldline approach](https://arxiv.org/abs/1411.6540v3).
+- Gonçalo Araújo-Regado, Philipp A. Höhn and Francesco Sartini, [Relational entanglement entropies and quantum reference frames in gauge theories](https://arxiv.org/abs/2506.23459).
+- Jens Eisert, [Entanglement and tensor network states](https://arxiv.org/abs/1308.3318v2).
+- Michal Malinský, Carolina Arbeláez Rodríguez and Helena Kolešová, [Witten’s loop in the flipped SU(5) unification](https://arxiv.org/abs/1310.0914).
+- Jérémie Quevillon and Christopher Smith, [Variations on the SU(5) axion](https://arxiv.org/abs/2010.13683).
+
+Source numbers are local to each study. Where provided, `sources.json` is a public index of identifiers and URLs, not a collection of quotations. Study checksums cover the public edition, with source references, internal review labels and research questions edited for publication.
+
 ## This notebook
 
 Thomas Lince ([teal-sea](https://github.com/teal-sea)) directs the research and maintains the repository. AI agents drafted the notes, wrote the checks and challenged one another's calculations. References to review or a referee in the studies mean internal AI checks, not independent human peer review. The added models and any errors in this audit are not attributable to the source authors.

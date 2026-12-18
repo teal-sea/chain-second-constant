@@ -1,0 +1,131 @@
+Hidden geometry and apparent memory | Reproduction record
+
+From this directory, run the following with Python 3 (tested on 3.13.5, standard library only). Leave assertions enabled.
+
+    sha256sum -c SHA256SUMS
+    for f in controls_test.py words_test.py transpose_test.py marginals_test.py; do python -I -B "$f" || exit 1; done
+
+The replays are small exact checks. No code from the source under review was run. No measured input, fitted parameters or simulated experimental data. README.md contains ordinary mathematical arguments, not a formal proof. The scripts check the following finite consequences.
+
+* controls: integration over one shared bias, sign-word probabilities, a two-valued rival and the stationary memory recurrence. FAIL in its model table means the proposed geometry misses the specified benchmark, not that the script failed.
+* words: sphere moments, signed permutations of frame views, all sign words of the selected protocols and absolute detector probabilities. The reference phase mean here is deliberately not a histogram test.
+* transpose: literal inverse matrix, direct plane, exchanged viewing axes, identity and mirror controls. Across 10 quaternions and 2 planes, changing the rotation to its transpose alone negates the result in only 3 of 20 cases (including any zeros). These are fixtures, not a frequency estimate. The eight distinct frames at equal squared coordinates illustrate the general argument in README.md.
+* marginals: weighted histogram of the relative phase, all four-record static probabilities against the uniform mixture, and both 64-word projections of an ordered four-event law. This distinguishes a full sign word from the record pattern obtained by multiplying each pair of signs.
+
+The moving rival with fresh coordinate signs is an exploratory contrast within the model. The first three standard views do not identify orientation. The crossed view uses independent access to both sets of axes. Model probabilities do not establish that such access is physical.
+
+Negative controls
+
+Each exact text substitution below was made separately in memory, starting from the listed file. All ten modified scripts exited 1 at the indicated check. Substitutions never accumulate. The unmodified outputs follow.
+
+transpose_test.py: skip the inverse
+  replace: return tuple(zip(*M))
+  with:    return M
+  caught:  assert dt(b0, mv(tr(r0), a0)) == Fr(-12, 25)
+
+transpose_test.py: wrong second axis
+  replace: imag(qm(cj(u), v))
+  with:    imag(qm(u, v))
+  caught:  assert dt(a0, mv(r0, b0)) == Fr(-12, 25)
+
+transpose_test.py: proper half-turn labelled mirror
+  replace: mirror = ((ONE, Z, Z), (Z, ONE, Z), (Z, Z, -ONE))
+  with:    mirror = ((Z, -ONE, Z), (-ONE, Z, Z), (Z, Z, -ONE))
+  caught:  assert det3(mirror) == -ONE and Rmat(qi) != mirror
+
+words_test.py: erase handedness
+  replace: pneg(R[2][2]) if mirror else R[2][2]
+  with:    R[2][2]
+  caught:  FAIL XYZ/mirror clicks per 49152: got 55 want 53
+
+words_test.py: remove detector factor four
+  replace: den = 4 * 16 ** n
+  with:    den = 16 ** n
+  caught:  FAIL crossed plus per 1536: got 64 want 16
+
+words_test.py: global sign only
+  replace: signs = list(product((1, -1), repeat=4))
+  with:    signs = [(1,1,1,1),(-1,-1,-1,-1)]
+  caught:  FAIL fresh off-diagonal mean
+
+marginals_test.py: omit uniform fourth moment
+  replace: return F(3 + s, 48) + F(z1 * z2 * z3 * z4, 80)
+  with:    return F(3 + s, 48)
+  caught:  FAIL uniform static fourth law vs integral
+
+marginals_test.py: equal-mean phase histogram
+  replace: QUOTED = [F(3, 8), F(1, 8), F(1, 4), F(1, 4)]
+  with:    QUOTED = [F(1, 2), F(1, 4), F(1, 8), F(1, 8)]
+  caught:  FAIL R3 bin 1: got 3/8 want 1/2
+
+marginals_test.py: fresh final ordered step
+  replace: W = rival()
+  with:    W = rival(mutate=True)
+  caught:  FAIL window (z2,z3,z4) agrees with P* in every cell
+
+marginals_test.py: first-lane third-order tilt
+  replace: W[s] = w
+  with:    W[s] = w * (1 + F(s[0]*s[2]*s[4],2))
+  caught:  FAIL full sign window starting at event 1: got 64 want 0
+
+Unmodified replay outputs
+
+controls_test.py, exit 0
+model          E[t]    E[t^2]  pair=2/3?  n=3  n=4
+direct d=3     0       1/3     True       OK   OK
+direct d=4     0       1/4     False      FAIL FAIL
+split 2+2      0       1/3     True       OK   OK
+split 3+3      0       1/4     False      FAIL FAIL
+split 1+3      -1/2    1/2     False      FAIL FAIL
+four-event projections onto events 1-3 and 2-4 recover n=3 law (split 2+2)
+four-event projections onto events 1-3 and 2-4 recover n=3 law (direct d=4)
+memory law c3=1/6 -> first-to-fourth 7/12; 0 < c60 < 10^-9
+t in {+1/sqrt3,-1/sqrt3} fresh per run: n=3 P* exact, E[t^4]=1/9 != 1/5, n=4 fails
+broken control rejected as designed: split 3+3 wrongly passes
+ALL EXACT CONTROLS PASSED
+
+words_test.py, exit 0
+crossed: agreement 2/3 plus 1/96 minus 1/192
+crossed: agreement 1/2 plus 5/512 minus 3/512
+words_test.py -- exact word-level audit (no floats, no simulation)
+  XXX plus 5/4096, minus 3/4096, 60 clicks/49152 (both models)
+  XXXX plus 3/20480, total 8^-4
+  P*: 64 words agree with both the closed form and 1/(2^n(n+1)C(n,k))
+  Reference phase mean 1/4 = C3 (not a histogram test)
+  XYZ clicks/49152: arrow 54, split/frame 55, mirror 53
+  XYZ parity even: 1/2, 7/12, 5/12; mean z1z2z3: 0, 1/6, -1/6
+  XXYY mean product of records: 1/15 (arrow), 2/15 (split/frame)
+1715 checks, 0 failures -- ALL CHECKS PASS
+
+transpose_test.py, exit 0
+mirror determinant = -1; identity and half-turn determinants = +1
+pinned t = -12/25; a.R b = -12/25; b.R^T a = -12/25
+pinned a.R^T b = 12/25 (= -t here, not in general; -t for 3 of 20 q/plane pairs)
+previous fixture at q=1: t = 1/1, a.R b = 1/1, a.R^T b = 1/1
+plane swap keeps t = -12/25; axis swap gives 12/25
+q=1 identity on i,j; q=i fixes i, flips j,k, det=+1, not a reflection
+R(-q)=R(q), det R=+1, t=b.R^T a=a.R b on 10 q x 2 planes
+16 signed quaternions, 8 distinct proper frames, 1 common diagonal
+ALL EXACT CHECKS PASS
+
+marginals_test.py, exit 0
+A/R3 passive-law bins (1, -1, i, -i): ['3/8', '1/8', '1/4', '1/4']
+A/R3 quoted                         : ['3/8', '1/8', '1/4', '1/4']
+A/R3 bare 64-word count (check)     : ['5/16', '3/16', '1/4', '1/4']  mean 1/8
+A/R3 real mean 1/4 = quoted 1/4; mutation cells ['1/2', '1/4', '1/8', '1/8'] keep mean 1/4
+B/static: all four +1 = 1/5; four-event plus per launch = 3/20480
+B/ordered: all four +1 = 3/16; four-event plus per launch = 19/131072
+B/detector plus per launch: P* 5/4096, rival w1 5/4096, rival w4 5/4096
+B/first-fourth agreement  : rival 7/12, passive 2/3, E[z1z4] 1/6 vs 1/3
+B/window sizes: 8 and 8 record cells; 64 sign words each
+B/fresh final pair: 4/8 record cells differ in events 2-4 (z2 = z3)
+--------------------------------------------------------------------
+checks 50, failures 0
+RESULT PASS
+
+Source attribution
+
+Frozen source: a28db8998bce5bd5ef11195c05f13c86cd9dac5c. sources.json records the source identifiers and URLs only; the quoted passages are not reproduced here. The citation check verifies references and evidence presence, not the mathematical extension.
+
+Citation verification: 2 attributed sentences, 1 source, evidence present.
+citations OK

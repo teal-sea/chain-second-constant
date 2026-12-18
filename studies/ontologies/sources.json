@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/papers/alpha/supplement.tex"
+    },
+    {
+      "id": 2,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/parts/05-gauge-structure.tex"
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/parts/08-cell-4-2-weak.tex"
+    },
+    {
+      "id": 4,
+      "url": "https://arxiv.org/pdf/hep-ph/9312230"
+    },
+    {
+      "id": 5,
+      "url": "https://arxiv.org/pdf/hep-ph/0101329"
+    },
+    {
+      "id": 6,
+      "url": "https://arxiv.org/pdf/0904.1556v2"
+    },
+    {
+      "id": 7,
+      "url": "https://arxiv.org/pdf/1411.6540v3"
+    },
+    {
+      "id": 8,
+      "url": "https://arxiv.org/pdf/2506.23459"
+    },
+    {
+      "id": 9,
+      "url": "https://arxiv.org/pdf/1308.3318v2"
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/parts/07-cell-3-2-photon.tex"
+    }
+  ]
+}
