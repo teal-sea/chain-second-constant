@@ -54,6 +54,10 @@ The frontier tests showed that running lowers `x` from its starting value withou
 
 **Corrections.** A draft of the electromagnetic-strength test claimed that every reading of 137.036 as a high-energy boundary value needs a negative running distance; reading it as the SU(2) coupling alone is the exception, at 213 units of `t` above M_Z, far past the Planck mass. A draft of the ladder test called `n = 6` the only exponent the source writes; the metric chapter also writes a depth of 14, whose row misses too. It also misquoted the line of the source's `36^-6`, and presented a linearized rate as the one-loop change over one rung. A draft of the third-coupling integrator dropped a substep index; its zero-two-loop cross-check caught the error.
 
-## Open question
+## 18 December 2026 (night): audit closed
+
+The [verdict](VERDICT.md) summarizes the eleven studies: no second independent constant follows from anything tested. This edition is tagged `v1.0.0`.
+
+## What would reopen the question
 
 Across eleven studies, every single-scale product-group model leaves the relative `SU(2)` and `U(1)` coupling free, and running lowers `x` from its starting value without stopping on its own. The one standard stopping rule that leaves nothing to choose fails for both starting values found without free parameters, and the source supplies no stopping rule of its own. Within this scope, no second independent constant follows. Three things would reopen the question: a starting value other than 1/2 or 3/8, derived from a rule stated before comparison with the target; a map from the source's passage count to a momentum scale, which the source lists as open; or new particles whose masses the source itself fixes.

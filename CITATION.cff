@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Cite this independent audit at the revision used. For Chain Theory itself, cite Wissner-Gross's paper and compendium listed below."
 title: "Can Chain Theory predict the W/Z mass ratio? An independent research notebook"
 type: software
+version: "1.0.0"
+date-released: "2026-12-18"
 authors:
   - name: "chain-second-constant contributors"
     website: "https://github.com/teal-sea/chain-second-constant"

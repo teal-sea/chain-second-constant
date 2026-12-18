@@ -4,7 +4,7 @@
 
 The quantity to explain is $x = 1 - (M_W/M_Z)^2$. The [on-shell reference](https://physics.nist.gov/cuu/pdf/all.pdf#page=2) is **0.22305 ± 0.00023**. Squaring the fraction of labels that contribute gives **(17/36)² = 0.222993827…**. But the [source's conditional W/Z calculation](https://github.com/physical-superintelligence/chain-theory/blob/a28db8998bce5bd5ef11195c05f13c86cd9dac5c/compendium/tex/parts/08-cell-4-2-weak.tex#L411-L464) uses two equal contributions and gives **1/2** for the analogous quantity. The source distinguishes the calculations too.
 
-This is a retrospective audit. We knew the reference value. Agreement alone cannot tell us which rule to use, or why a count should determine a mass. **No second independent constant has been derived here.**
+This is a retrospective audit. We knew the reference value. Agreement alone cannot tell us which rule to use, or why a count should determine a mass. **No second independent constant has been derived here.** Read the [verdict](VERDICT.md) for what eleven studies showed and what would reopen the question.
 
 ## What happens when the same rule repeats?
 
